@@ -1,0 +1,10 @@
+(* test8.k -- Higher-order function: function composition *)
+let proc compose (f, g) = (
+    let proc h (x) = f(g(x)) in
+    h
+)
+in
+let proc add2 (n) = n + 2 in
+let proc mul3 (n) = n * 3 in
+let add2_then_mul3 := compose(<add2>, <mul3>) in
+write(add2_then_mul3(5)) (* (5 * 3) + 2 = 17 *)

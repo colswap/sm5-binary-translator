@@ -1,0 +1,41 @@
+[
+  push (rec_loc, [
+    bind rec_loc;
+    push rec_loc; load; unbox f; bind f_loc;
+    push rec_loc; load; unbox g; bind g_loc;
+    push (x, [
+      bind x;
+      push f_loc; load;
+      push f_loc;
+      push g_loc; load;
+      push g_loc;
+      push x; load;
+      malloc; call;
+      malloc; call;
+      unbind; pop
+    ]);
+    unbind; pop; unbind; pop
+  ]);
+  bind compose;
+  push (n, [bind n; push n; load; push 2; add; unbind; pop]);
+  bind add2;
+  push (n, [bind n; push n; load; push 3; mul; unbind; pop]);
+  bind mul3;
+  push add2; bind f;
+  push mul3; bind g;
+  unbind; unbind; box 2;
+  malloc; bind arg_record;
+  push arg_record; store;
+  push compose; push compose;
+  push arg_record; load;
+  push arg_record;
+  call;
+  bind add2_then_mul3;
+  malloc; bind #w;
+  push add2_then_mul3;
+  push add2_then_mul3;
+  push 5;
+  malloc;
+  call;
+  push #w; store; push #w; load; put
+]

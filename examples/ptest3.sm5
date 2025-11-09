@@ -1,0 +1,40 @@
+[
+  push unit; malloc; bind is_even;
+  push unit; malloc; bind is_odd;
+  push (n, [
+    bind n;
+    push n; load; push 0; eq;
+    jtr([push true], [
+      push is_odd; load;
+      push is_odd;
+      push n; load; push 1; sub;
+      malloc; call
+    ]);
+    unbind; pop
+  ]);
+  push is_even; store;
+  push (n, [
+    bind n;
+    push n; load; push 0; eq;
+    jtr([push false], [
+      push is_even; load;
+      push is_even;
+      push n; load; push 1; sub;
+      malloc; call
+    ]);
+    unbind; pop
+  ]);
+  push is_odd; store;
+  malloc; bind #w;
+  push is_even; load;
+  push is_even;
+  push 10;
+  malloc; call;
+  push #w; store; push #w; load; put;
+  malloc; bind #w;
+  push is_odd; load;
+  push is_odd;
+  push 11;
+  malloc; call;
+  push #w; store; push #w; load; put
+]

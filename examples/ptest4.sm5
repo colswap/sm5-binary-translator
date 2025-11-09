@@ -1,0 +1,65 @@
+[
+  push (f, [
+    bind f;
+    push (n, [
+      bind n;
+      push (self, [
+        bind self;
+        push n; load;
+        push 0;
+        eq;
+        jtr ([push 0], [
+          push f;
+          push f;
+          push n; load;
+          push self;
+          push self;
+          push n; load; push 1; sub;
+          malloc;
+          call;
+          malloc;
+          call
+        ]);
+        unbind; pop
+      ]);
+      bind summer_body;
+      push summer_body;
+      push summer_body;
+      unbind; pop
+    ]);
+    bind summer;
+    push summer;
+    push summer
+  ]);
+  bind make_summer;
+  push (a, [
+    bind a;
+    push (b, [
+      bind b;
+      push a; load;
+      push b; load;
+      add;
+      unbind; pop
+    ]);
+    unbind; pop
+  ]);
+  bind add_func;
+  push make_summer;
+  push make_summer;
+  push add_func;
+  malloc;
+  call;
+  bind summer;
+  malloc;
+  bind #w;
+  push summer;
+  push summer;
+  push 10;
+  malloc;
+  call;
+  push #w;
+  store;
+  push #w;
+  load;
+  put
+]

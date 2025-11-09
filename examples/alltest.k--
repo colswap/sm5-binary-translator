@@ -1,0 +1,73 @@
+(* Public test case 1 : scope & call by value *)
+
+let x := 10 in
+let proc inc (n) = x := x + n in
+let x := 0 in
+(inc (1); write x)
+
+(* Output : prints out "0\n" *)
+(* Public test case 2 : call by reference *)
+
+let x := 0 in
+
+let proc f (a) =
+  ( read x;
+    a := 2 * x
+  )
+in
+let a := 1 in
+(f<a>; write a)
+
+(* Output : reads in n and prints out 2n *)
+(* Public test case 3 : Recursive *)
+
+let proc f (x) = 
+  if (x < 1) then 0 else (x + f (x-1)) in
+write (f (10))
+
+(* Output : prints out "55\n" *)
+(* Public test case 4 : Scope *)
+
+let x := 1 in
+write(
+  (let x := 1 in (x := 5; x * 3)) +
+  x
+)
+
+(* Output : prints out "16\n" *)
+(* Public test case 5 : For loop *)
+
+let s := 0 in
+let i := 0 in
+let n := 0 in
+read n;
+for i := 1 to n do (
+  s := s + i
+);
+write s
+
+(* Output : reads in n and output the summation from 1 to n *)
+(* Public test case 6 : Recursive *)
+
+let proc fib (n) = 
+  if n < 1 then 0
+  else if n = 1 then 1
+  else fib(n-1) + fib(n-2)
+in
+write (fib(11))
+
+(* Output : prints out "89\n" *)
+(* Public test case 7 : Function inside function *)
+
+let x := 0 in
+
+let proc f (a) =
+  ( let proc g (b) = 5 * b in
+    read x;
+    a := g (x)
+  )
+in
+let a := 1 in
+(f<a>; write a)
+
+(* Output : reads in n and prints out 5n *)
